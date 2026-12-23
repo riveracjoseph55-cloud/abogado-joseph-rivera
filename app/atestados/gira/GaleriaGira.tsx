@@ -43,8 +43,9 @@ export function useDeslizar(mover: (paso: number) => void) {
   };
 }
 
-export function Dialogo({ titulo, cerrar, mover, children, multimedia = false }: {
+export function Dialogo({ titulo, cerrar, mover, children, multimedia = false, abierto = true }: {
   titulo: string;
+  abierto?: boolean;
   cerrar: () => void;
   mover?: (paso: number) => void;
   children: ReactNode;
@@ -52,18 +53,20 @@ export function Dialogo({ titulo, cerrar, mover, children, multimedia = false }:
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
+    if (!abierto) return;
     const modal = ref.current!;
     const elemento = document.activeElement;
     const root = document.documentElement;
     const anterior = root.style.overflow;
     root.style.overflow = "hidden";
     modal.showModal();
+    modal.scrollTop = 0;
     return () => {
       modal.close();
       root.style.overflow = anterior;
       if (elemento instanceof HTMLElement && elemento.isConnected) elemento.focus({ preventScroll: true });
     };
-  }, []);
+  }, [abierto]);
 
   function salir() {
     ref.current?.querySelector("video")?.pause();

@@ -7,16 +7,19 @@ import LiteFacebookVideo from "@/components/LiteFacebookVideo";
 import SchemaOrg from "@/components/SchemaOrg";
 import PremiumPanel from "@/components/PremiumPanel";
 import FinalCTA from "@/components/FinalCTA";
+import ExperienciaInternacional from "@/components/ExperienciaInternacional";
 import JosephRiveraFaqSection from "@/components/JosephRiveraFaqSection";
 import LegalContentSection from "@/components/LegalContentSection";
 import { WA, RC_CASES, RC_ENTREVISTAS } from "@/lib/data";
 import AreasExplorer from "@/components/AreasExplorer";
 import { SITE_URL, SITE_NAME, OG_IMAGE, schemaLegalService, schemaAttorney } from "@/lib/seo";
+import { schemaPortada } from "@/lib/seoInternacional";
+
+const descripcion = "Joseph Rivera Cheves, abogado penalista en Costa Rica. Defensa en casos de femicidio, crimen organizado y delitos financieros. Atención confidencial 24/7.";
 
 export const metadata: Metadata = {
   title: { absolute: "Abogado Penalista Costa Rica | Joseph Rivera Cheves" },
-  description:
-    "Abogado penalista en Costa Rica — Lic. Joseph Rivera Cheves. +10 años en femicidios, crimen organizado y delitos financieros. Consulta disponible 24/7.",
+  description: descripcion,
   alternates: {
     canonical: SITE_URL,
     languages: { "es-CR": SITE_URL, en: `${SITE_URL}/en`, "x-default": SITE_URL },
@@ -24,14 +27,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "es_CR",
     title: "Abogado Penalista Costa Rica | Joseph Rivera Cheves",
     description:
       "Abogado penalista en Costa Rica. Femicidios, crimen organizado, delitos financieros y asesoría internacional. Lic. Joseph Alfonso Rivera Cheves.",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: `${SITE_NAME} — Abogado Penalista Costa Rica` }],
+    images: [{ url: OG_IMAGE, width: 1296, height: 700, alt: `${SITE_NAME} — Abogado Penalista Costa Rica` }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Abogado Penalista Costa Rica | Joseph Rivera Cheves",
+    description: descripcion,
     images: [OG_IMAGE],
   },
   keywords: [
@@ -129,7 +135,7 @@ const sortedCases = [...RC_CASES].sort(
 export default function Home() {
   return (
     <>
-    <SchemaOrg data={[schemaLegalService, schemaAttorney]} />
+    <SchemaOrg data={[schemaLegalService, schemaAttorney, schemaPortada("es-CR")]} />
     <div className="rc-page">
 
       {/* ── HERO ── */}
@@ -194,7 +200,7 @@ export default function Home() {
                 <div className="hero2-photo-wrap rc-hero-media">
                   <Image
                     src="/images/joseph/editorial-cutout.png"
-                    alt="Lic. Joseph Alfonso Rivera Cheves, abogado penalista en Costa Rica — femicidios, crimen organizado y delitos financieros — Bufete Rivera Cheves, San José"
+                    alt="Joseph Rivera Cheves, abogado penalista en Costa Rica"
                     fill
                     style={{ objectFit: "contain", objectPosition: "bottom" }}
                     priority
@@ -313,6 +319,8 @@ export default function Home() {
           }
         `}</style>
       </section>
+
+      <ExperienciaInternacional />
 
       {/* ── EN LA VOZ PÚBLICA (reel destacado) ── */}
       <section className="voz">

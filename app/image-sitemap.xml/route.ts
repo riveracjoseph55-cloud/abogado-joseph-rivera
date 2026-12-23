@@ -1,6 +1,8 @@
 import { RC_CASES } from "@/lib/data";
+import { IMAGENES_PERFIL, PORTADAS } from "@/lib/experienciaInternacional";
+import { SITE_URL as BASE } from "@/lib/seo";
 
-const BASE = "https://abogadojosephrivera.com";
+const entrada = ({ src, alt }: { src: string; alt: string }) => ({ loc: BASE + src, title: alt });
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -145,9 +147,10 @@ export function GET() {
     {
       url: BASE,
       images: [
+        ...PORTADAS.map(entrada),
         {
-          loc: `${BASE}/images/joseph/editorial.jpg`,
-          title: "Lic. Joseph Alfonso Rivera Cheves, abogado penalista en Costa Rica — femicidios, crimen organizado y delitos financieros — Bufete Rivera Cheves, San José",
+          loc: `${BASE}/images/joseph/editorial-cutout.png`,
+          title: "Joseph Rivera Cheves, abogado penalista en Costa Rica",
         },
         {
           loc: `${BASE}/images/og-image.png`,
@@ -159,6 +162,8 @@ export function GET() {
         },
       ],
     },
+
+    { url: `${BASE}/en`, images: PORTADAS.map(entrada) },
 
     // ── Quién es Joseph Rivera ────────────────────────────────────────────
     {
@@ -199,13 +204,7 @@ export function GET() {
     // ── Formación y atestados ─────────────────────────────────────────────
     {
       url: `${BASE}/atestados`,
-      images: [
-        {
-          loc: `${BASE}/images/curriculo.jpg`,
-          title: "Currículo del abogado penalista Joseph Rivera Cheves — Máster en Compliance Penal, Maestría Derecho Penal, Auditor ISO 37001 — formación académica Costa Rica",
-          caption: "Currículo vitae oficial — Lic. Joseph Alfonso Rivera Cheves",
-        },
-      ],
+      images: IMAGENES_PERFIL.map(entrada),
     },
 
     // ── Prensa y publicaciones ────────────────────────────────────────────

@@ -1,30 +1,31 @@
 import type { MetadataRoute } from "next";
 import { RC_CASES, RC_AREAS, RC_COMUNICADOS } from "@/lib/data";
+import { FECHA_REPORTAJE, IMAGENES_PERFIL, PORTADAS } from "@/lib/experienciaInternacional";
+import { SITE_URL as BASE } from "@/lib/seo";
 
-const BASE = "https://abogadojosephrivera.com";
-const now  = new Date().toISOString();
+const imagenesPortada = PORTADAS.map(({ src }) => BASE + src);
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // La fecha de compilación y el año del caso no son fechas de edición.
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: BASE,
-      lastModified: now,
+      lastModified: FECHA_REPORTAJE,
       changeFrequency: "weekly",
       priority: 1.0,
-      images: [`${BASE}/images/og-image.png`, `${BASE}/images/joseph-hero.png`, `${BASE}/images/logo.png`],
+      images: [`${BASE}/images/og-image.png`, `${BASE}/images/joseph/editorial-cutout.png`, `${BASE}/images/logo.png`, ...imagenesPortada],
       alternates: { languages: { "es-CR": BASE, en: `${BASE}/en`, "x-default": BASE } },
     },
     {
       url: `${BASE}/en`,
-      lastModified: now,
+      lastModified: FECHA_REPORTAJE,
       changeFrequency: "weekly",
       priority: 0.9,
-      images: [`${BASE}/images/og-image.png`, `${BASE}/images/joseph-hero.png`],
+      images: [`${BASE}/images/og-image.png`, ...imagenesPortada],
       alternates: { languages: { "es-CR": BASE, en: `${BASE}/en`, "x-default": BASE } },
     },
     {
       url: `${BASE}/quien`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
       images: [`${BASE}/images/joseph-hero.png`, `${BASE}/images/joseph3.jpg`],
@@ -32,7 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/casos`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
       images: [
@@ -45,14 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/especialidades`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
       alternates: { languages: { "es-CR": `${BASE}/especialidades` } },
     },
     {
       url: `${BASE}/prensa`,
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
       images: [`${BASE}/images/joseph-prensa.jpg`],
@@ -60,22 +58,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/atestados`,
-      lastModified: now,
+      lastModified: FECHA_REPORTAJE,
       changeFrequency: "monthly",
       priority: 0.7,
-      images: [`${BASE}/images/curriculo.jpg?v=2`],
+      images: IMAGENES_PERFIL.map(({ src }) => BASE + src),
       alternates: { languages: { "es-CR": `${BASE}/atestados` } },
     },
     {
       url: `${BASE}/contacto`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
       alternates: { languages: { "es-CR": `${BASE}/contacto` } },
     },
     {
       url: `${BASE}/libro`,
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
       images: [
@@ -97,7 +93,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const casePages: MetadataRoute.Sitemap = RC_CASES.map(c => ({
     url: `${BASE}/casos/${c.slug}`,
-    lastModified: `${c.year}-12-31`,
     changeFrequency: c.statusTone === "active" ? ("weekly" as const) : ("yearly" as const),
     priority: 0.85,
     images: [`${BASE}/images/${c.media}`],
@@ -112,7 +107,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const enCasePages: MetadataRoute.Sitemap = stefaniak ? [
     {
       url: `${BASE}/en/casos/carla-stefaniak`,
-      lastModified: `${stefaniak.year}-12-31`,
       changeFrequency: "yearly",
       priority: 0.8,
       images: [`${BASE}/images/${stefaniak.media}`],
@@ -122,7 +116,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const areaPages: MetadataRoute.Sitemap = RC_AREAS.map(a => ({
     url: `${BASE}/especialidades/${a.slug}`,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.85,
     alternates: { languages: { "es-CR": `${BASE}/especialidades/${a.slug}` } },
@@ -131,7 +124,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Comunicados de prensa
   const comunicadosHub: MetadataRoute.Sitemap = [{
     url: `${BASE}/comunicados`,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.75,
     alternates: { languages: { "es-CR": `${BASE}/comunicados` } },
@@ -139,7 +131,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const comunicadoPages: MetadataRoute.Sitemap = RC_COMUNICADOS.map(c => ({
     url: `${BASE}/comunicados/${c.slug}`,
-    lastModified: c.date,
+    lastModified: c.updatedAt ?? c.date,
     changeFrequency: "yearly" as const,
     priority: 0.8,
     alternates: { languages: { "es-CR": `${BASE}/comunicados/${c.slug}` } },

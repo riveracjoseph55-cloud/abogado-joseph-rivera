@@ -1,4 +1,5 @@
 export const ANCLA_GIRA = "gira-europa-central";
+export const ANCLA_LEMAN = "lago-leman";
 export const RUTA_GIRA = "/images/atestados/gira-europa-2026";
 
 export type Fuente = { entidad: string; titulo: string; url: string };

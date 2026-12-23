@@ -22,13 +22,14 @@ export const schemaLegalService = {
   alternateName: "Bufete Joseph Rivera Cheves",
   url: SITE_URL,
   logo: { "@type": "ImageObject", url: `${SITE_URL}/images/icon-512.png`, width: 512, height: 512 },
-  image: { "@type": "ImageObject", url: OG_IMAGE, width: 1200, height: 630 },
+  image: { "@type": "ImageObject", url: OG_IMAGE, width: 1296, height: 700 },
   description:
     "Bufete penalista en Costa Rica con más de 10 años de experiencia. Defensa en femicidios, crimen organizado, delitos financieros y asesoría internacional.",
   telephone: CONTACT.tel,
   email: CONTACT.email,
   founder: {
     "@type": "Person",
+    "@id": `${SITE_URL}/quien#attorney`,
     name: AUTHOR,
     jobTitle: "Abogado Penalista",
     url: `${SITE_URL}/quien`,
@@ -52,7 +53,7 @@ export const schemaLegalService = {
     { "@type": "AdministrativeArea", name: "Centroamérica" },
   ],
   knowsLanguage: ["es", "en"],
-  serviceType: [
+  knowsAbout: [
     "Derecho Penal",
     "Lavado de Dinero",
     "Derecho Corporativo",
@@ -110,7 +111,7 @@ const schemaAttorneyCredentials = [
 
 export const schemaAttorney = {
   "@context": "https://schema.org",
-  "@type": ["Person", "Attorney"],
+  "@type": "Person",
   "@id": `${SITE_URL}/quien#attorney`,
   name: AUTHOR,
   givenName: "Joseph Alfonso",
@@ -120,7 +121,7 @@ export const schemaAttorney = {
   description:
     "Abogado penalista costarricense con más de 10 años de trayectoria en casos complejos de femicidio, crimen organizado, lavado de dinero y delitos financieros.",
   url: `${SITE_URL}/quien`,
-  image: { "@type": "ImageObject", url: `${SITE_URL}/images/joseph-hero.png`, width: 1200, height: 630 },
+  image: { "@type": "ImageObject", url: `${SITE_URL}/images/joseph-hero.png`, width: 800, height: 800 },
   telephone: CONTACT.tel,
   email: CONTACT.email,
   address: {
@@ -155,7 +156,7 @@ export const schemaAttorney = {
   sameAs: ["https://www.tiktok.com/@josephriveraabogado", "https://www.instagram.com/josephriveraabogado"],
 };
 
-// WebSite con SearchAction → habilita el sitelinks searchbox en Google
+// El buscador interno es un diálogo sin página propia de resultados.
 export const schemaWebSite = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -165,15 +166,7 @@ export const schemaWebSite = {
   description:
     "Bufete penalista en Costa Rica — Lic. Joseph Alfonso Rivera Cheves",
   inLanguage: "es-CR",
-  publisher: { "@id": `${SITE_URL}/#legalservice` },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${SITE_URL}/prensa?q={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
+  publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
 // Organization (par del LegalService) - reforzando E-E-A-T
@@ -192,7 +185,7 @@ export const schemaOrganization = {
     caption: SITE_NAME,
   },
   image: { "@id": `${SITE_URL}/#logo` },
-  founder: { "@type": "Person", name: AUTHOR },
+  founder: { "@type": "Person", "@id": schemaAttorney["@id"], name: AUTHOR },
   foundingDate: "2015",
   foundingLocation: { "@type": "Place", name: "San José, Costa Rica" },
   contactPoint: [

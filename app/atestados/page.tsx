@@ -6,25 +6,27 @@ import RichText from "@/components/RichText";
 import CvLightbox from "@/components/CvLightbox";
 import GraduacionEalde from "./GraduacionEalde";
 import GiraEuropa from "./gira/GiraEuropa";
-import { ANCLA_GIRA, CAPITALES, FOTOS_LEMAN, FOTOS_POLONIA, VIDEOS_GIRA } from "@/lib/giraEuropa";
-import { RC_EALDE } from "@/lib/graduacionEalde";
+import { URL_PERFIL, TITULO_PERFIL, DESCRIPCION_PERFIL, schemasPerfil } from "@/lib/seoInternacional";
 import { RC_FORMACION, RC_EXP, RC_DOCENCIA, RC_DOCENCIA_UH, RC_TESIS_DIRIGIDAS, RC_MEDIOS, TEL, EMAIL } from "@/lib/data";
-import { SITE_URL, SITE_NAME, OG_IMAGE, schemaAttorney } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: { absolute: "Atestados y Currículo | Abogado Joseph Rivera Cheves" },
-  description:
-    "Currículo del Lic. Joseph Rivera Cheves, abogado penalista en Costa Rica: Máster en Compliance, Maestría Derecho Penal, Auditor Líder ISO 37001/31000, Temple University. Docente en 7 universidades.",
-  alternates: { canonical: `${SITE_URL}/atestados` },
+  title: { absolute: TITULO_PERFIL },
+  description: DESCRIPCION_PERFIL,
+  alternates: { canonical: URL_PERFIL },
   openGraph: {
     type: "website",
-    url: `${SITE_URL}/atestados`,
-    title: `Atestados y Currículo | ${SITE_NAME}`,
-    description:
-      "Perfil académico completo: Máster en Compliance, Maestría en Derecho Penal, certificaciones ISO, Temple University y docencia en 7 universidades costarricenses.",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: `Atestados | ${SITE_NAME}` }],
+    siteName: SITE_NAME,
+    locale: "es_CR",
+    url: URL_PERFIL,
+    title: TITULO_PERFIL,
+    description: DESCRIPCION_PERFIL,
   },
-  twitter: { card: "summary_large_image", title: `Atestados y Currículo | ${SITE_NAME}`, images: [OG_IMAGE] },
+  twitter: {
+    card: "summary_large_image",
+    title: TITULO_PERFIL,
+    description: DESCRIPCION_PERFIL,
+  },
   keywords: [
     "joseph rivera cheves curriculum vitae",
     "abogado penalista titulado costa rica",
@@ -62,45 +64,10 @@ function StatIcon({ kind }: { kind: string }) {
 
 const CV_ALT = "Documento del currículo vitae del Lic. Joseph Rivera Cheves en formato de una página — clic para ampliar y descargar";
 
-const perfilAcademico = {
-  ...schemaAttorney,
-  hasCredential: schemaAttorney.hasCredential.map((credencial) =>
-    credencial.name === RC_EALDE.maestria
-      ? {
-          ...credencial,
-          description: `Especialidad en ${RC_EALDE.especialidad}. Graduación en ${RC_EALDE.ubicacion}, ${RC_EALDE.anio}.`,
-          url: `${SITE_URL}/atestados#${RC_EALDE.id}`,
-        }
-      : credencial,
-  ),
-};
-
-const galeriaEuropa = {
-  "@context": "https://schema.org",
-  "@type": "ImageGallery",
-  "@id": `${SITE_URL}/atestados#${ANCLA_GIRA}`,
-  name: "Seguridad en Europa Central",
-  inLanguage: "es-CR",
-  about: { "@id": schemaAttorney["@id"] },
-  image: [...FOTOS_POLONIA, ...CAPITALES.flatMap((d) => d.fotos), ...FOTOS_LEMAN].map((foto) => ({
-    "@type": "ImageObject",
-    contentUrl: SITE_URL + foto.src,
-    caption: foto.alt,
-    contentLocation: { "@type": "Place", name: foto.lugar },
-  })),
-  video: VIDEOS_GIRA.filter((v) => v.fechaPublicacion).map((v) => ({
-    "@type": "VideoObject",
-    name: v.titulo,
-    thumbnailUrl: SITE_URL + v.poster,
-    contentUrl: SITE_URL + v.src,
-    uploadDate: v.fechaPublicacion,
-  })),
-};
-
 export default function AtestadosPage() {
   return (
     <>
-      <SchemaOrg data={[perfilAcademico, galeriaEuropa]} />
+      <SchemaOrg data={schemasPerfil} />
       <div className="rc-page atestados">
 
         {/* ── HERO ── */}

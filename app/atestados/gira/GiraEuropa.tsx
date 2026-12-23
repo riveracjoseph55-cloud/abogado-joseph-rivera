@@ -1,15 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import AnclaInicial from "@/components/AnclaInicial";
 import Reveal from "@/components/Reveal";
 import {
-  ANCLA_GIRA, FOTOS_LEMAN, FOTOS_POLONIA, FOTOS_VARSOVIA, FUENTES_POLONIA, VIDEOS_GIRA,
+  ANCLA_GIRA, ANCLA_LEMAN, CAPITALES, FOTOS_LEMAN, FOTOS_POLONIA, FOTOS_VARSOVIA, FUENTES_POLONIA, VIDEOS_GIRA,
   type Destino, type Foto,
 } from "@/lib/giraEuropa";
 import { Ampliar, Dialogo, Flecha, GaleriaGira, Play, useDeslizar, type Seleccion } from "./GaleriaGira";
 import DiarioViaje, { Detalle, Fuentes, Videos } from "./DiarioViaje";
 import s from "./GiraEuropa.module.css";
+
+const anclas = [ANCLA_GIRA, ANCLA_LEMAN, "recorrido-polonia"];
 
 function Postal({ fotos, abrir, carrusel = false }: {
   fotos: Foto[];
@@ -57,17 +60,6 @@ export default function GiraEuropa() {
   const principal = VIDEOS_GIRA[0];
   const videosPolonia = VIDEOS_GIRA.filter((v) => v.ciudad === "Varsovia" || v.ciudad === "Cracovia");
 
-  useEffect(() => {
-    // Resolver el ancla si el servidor entregó el contenido después de la navegación.
-    const frame = requestAnimationFrame(() => {
-      const ancla = location.hash.slice(1);
-      if ([ANCLA_GIRA, "lago-leman", "recorrido-polonia"].includes(ancla) && window.scrollY === 0) {
-        document.getElementById(ancla)?.scrollIntoView({ behavior: "instant" });
-      }
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
   return (
     <section id={ANCLA_GIRA} className={s.section} aria-labelledby="titulo-gira"
       onClickCapture={(event) => {
@@ -76,6 +68,7 @@ export default function GiraEuropa() {
           event.target.closest<HTMLButtonElement>('button[aria-haspopup="dialog"]')?.focus({ preventScroll: true });
         }
       }}>
+      <AnclaInicial ids={anclas} />
       <div className={`rc-wrap ${s.wrap}`}>
         <div className={s.intro}>
           <Reveal className={s.copy}>
@@ -145,7 +138,7 @@ export default function GiraEuropa() {
             </div>
           </Reveal>
         )}
-        <section id="lago-leman" aria-labelledby="titulo-leman" className={s.lake}>
+        <section id={ANCLA_LEMAN} aria-labelledby="titulo-leman" className={s.lake}>
           <Reveal>
             <p className={s.label}>Suiza y Francia</p>
             <h3 className={s.subtitle} id="titulo-leman">A orillas del <em className="rc-em">lago Lemán</em></h3>
@@ -166,17 +159,18 @@ export default function GiraEuropa() {
           </Reveal>
         </section>
       </div>
-      {panel && (
-        <Dialogo titulo={panel === "fuentes" ? "Fuentes oficiales de Polonia" : panel.ciudad} cerrar={() => verPanel(null)}>
-          {panel === "fuentes" ? (
-            <article className={s.article}>
-              <p className={s.label}>Polonia</p>
-              <h4 className={s.headline}>Fuentes <em className="rc-em">oficiales</em></h4>
-              <Fuentes fuentes={FUENTES_POLONIA} />
-            </article>
-          ) : <Detalle destino={panel} abrir={abrir} />}
+      <Dialogo titulo="Fuentes oficiales de Polonia" abierto={panel === "fuentes"} cerrar={() => verPanel(null)}>
+        <article className={s.article}>
+          <p className={s.label}>Polonia</p>
+          <h4 className={s.headline}>Fuentes <em className="rc-em">oficiales</em></h4>
+          <Fuentes fuentes={FUENTES_POLONIA} />
+        </article>
+      </Dialogo>
+      {CAPITALES.map((destino) => (
+        <Dialogo key={destino.ciudad} titulo={destino.ciudad} abierto={panel === destino} cerrar={() => verPanel(null)}>
+          <Detalle destino={destino} abrir={abrir} />
         </Dialogo>
-      )}
+      ))}
       {medio && <GaleriaGira seleccion={medio} cerrar={() => abrir(null)} />}
     </section>
   );

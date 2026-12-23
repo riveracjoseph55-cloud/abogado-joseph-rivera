@@ -3,6 +3,8 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SchemaOrg from "@/components/SchemaOrg";
 import SetHtmlLang from "@/components/SetHtmlLang";
+import ExperienciaInternacional from "@/components/ExperienciaInternacional";
+import { schemaPortada } from "@/lib/seoInternacional";
 import { WA } from "@/lib/data";
 import { SITE_URL, SITE_NAME, OG_IMAGE, schemaLegalService, schemaAttorney } from "@/lib/seo";
 
@@ -19,13 +21,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: PAGE_URL,
+    siteName: SITE_NAME,
+    locale: "en_US",
     title: "Criminal Defense Attorney in Costa Rica | Rivera Cheves & Asociados",
     description:
       "Lic. Joseph Rivera Cheves — criminal defense attorney in Costa Rica. Over 10 years handling femicide cases, organized crime, and financial crimes, with international coordination experience.",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: `${SITE_NAME} — Criminal Defense Attorney Costa Rica` }],
+    images: [{ url: OG_IMAGE, width: 1296, height: 700, alt: `${SITE_NAME} — Criminal Defense Attorney Costa Rica` }],
   },
   twitter: {
     card: "summary_large_image",
+    description: "Joseph Rivera Cheves, a criminal defense attorney in Costa Rica with experience in organized crime, financial crimes and international cases.",
     title: "Criminal Defense Attorney in Costa Rica | Rivera Cheves & Asociados",
     images: [OG_IMAGE],
   },
@@ -40,17 +45,11 @@ const AREAS = [
   "International case coordination",
 ];
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: PAGE_URL }],
-};
-
 export default function EnglishHomePage() {
   return (
     <>
       <SetHtmlLang lang="en" />
-      <SchemaOrg data={[breadcrumbSchema, schemaLegalService, schemaAttorney]} />
+      <SchemaOrg data={[schemaLegalService, schemaAttorney, schemaPortada("en")]} />
       <div className="rc-page">
         <section className="rc-section" style={{ background: "var(--ink)", color: "#fff" }}>
           <div className="rc-wrap">
@@ -80,6 +79,8 @@ export default function EnglishHomePage() {
             </Reveal>
           </div>
         </section>
+
+        <ExperienciaInternacional english />
 
         <section className="rc-section">
           <div className="rc-wrap" style={{ maxWidth: 820 }}>
