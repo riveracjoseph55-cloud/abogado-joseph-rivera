@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 155" fill="none" stroke="#897769" stroke-width="1.1" stroke-linejoin="round">
+  <defs>
+    <g id="bay">
+      <path d="M0 0h10v16H0zM5 1v14M1 6h8M-2 18h14M-2-2l7-4 7 4zM0 42V30a5 5 0 0 1 10 0v12zM5 25v17M0 31h10"/>
+      <path d="M-1 16V0h12v16" stroke-width=".5"/>
+    </g>
+    <g id="wing">
+      <path d="M0 0h81v56H0M0 4h81M0 29h81M0 32h81M0 53h81M0 0l13-17h56L81 0M10-13h61M32-17l8-11 9 11M40-28v-6M35-15h10v10H35zM13-5h14M56-5h14"/>
+      <use href="#bay" x="6" y="10"/><use href="#bay" x="26" y="10"/><use href="#bay" x="46" y="10"/><use href="#bay" x="66" y="10"/>
+    </g>
+    <g id="spire">
+      <path d="M0 0v15M-3 13h6L2 17Q4 26 10 30H-10Q-4 26-2 17ZM-8 30v15H8V30M-4 43v-7a4 4 0 0 1 8 0v7M0 14v15M-10 46h20l4 10h-28zM-12 53h24M-12 56v28h24V56M-8 60h16v19H-8zM0 64v5l4 2"/>
+      <circle cy="69" r="6"/>
+    </g>
+  </defs>
+  <path d="M2 146h596M27 149h240m64 0h245M82 152h117m195 0h125"/>
+  <use href="#wing" x="-4" y="89"/>
+  <use href="#wing" x="78" y="89"/>
+  <use href="#wing" x="224" y="89"/>
+  <use href="#wing" transform="translate(306 98) scale(.88 .84)"/>
+  <use href="#wing" x="378" y="89"/>
+  <use href="#wing" x="502" y="89"/>
+  <path d="M159 145V82h65v63M154 82l38-20 37 20zM164 79h54l-26-14zM159 86h65m-65 29h65m-65 4h65M162 144V88h4v56m15 0V88h4v56m14 0V88h4v56m14 0V88h4v56M187 145v-16a5 5 0 0 1 10 0v16M192 124v21M165 76V60h54v16M161 60h62l-5-5h-52zM166 55q1-22 22-28h8q21 6 22 28M175 55q1-21 15-28m-4 28 5-28m7 28-5-28m16 28q-1-21-15-28M187 27V16h10v11M185 16l7-8 7 8zM192 0v8m-3-5h6M171 72v-9h6v6m30 0v-6h6v9"/>
+  <use href="#bay" x="168" y="94"/><use href="#bay" x="205" y="94"/>
+  <circle cx="192" cy="73" r="3.5"/>
+  <use href="#spire" x="481" y="2"/>
+  <path d="M459 145V86h43v59m-43-55h43m-43 26h43m-43 3h43m-43-33 9-11m34 11-9-11m-20 70v-14a8 8 0 0 1 16 0v14m-8 0v-20m-22-17h43M581 145V84h16v61m-18-61 10-19 10 19m-10-19V55"/>
+  <use href="#bay" x="462" y="96"/><use href="#bay" x="490" y="96"/><use href="#bay" x="584" y="96"/>
+</svg>

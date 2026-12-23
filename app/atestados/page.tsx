@@ -4,6 +4,10 @@ import FinalCTA from "@/components/FinalCTA";
 import SchemaOrg from "@/components/SchemaOrg";
 import RichText from "@/components/RichText";
 import CvLightbox from "@/components/CvLightbox";
+import GraduacionEalde from "./GraduacionEalde";
+import GiraEuropa from "./gira/GiraEuropa";
+import { ANCLA_GIRA, CAPITALES, FOTOS_LEMAN, FOTOS_POLONIA, VIDEOS_GIRA } from "@/lib/giraEuropa";
+import { RC_EALDE } from "@/lib/graduacionEalde";
 import { RC_FORMACION, RC_EXP, RC_DOCENCIA, RC_DOCENCIA_UH, RC_TESIS_DIRIGIDAS, RC_MEDIOS, TEL, EMAIL } from "@/lib/data";
 import { SITE_URL, SITE_NAME, OG_IMAGE, schemaAttorney } from "@/lib/seo";
 
@@ -58,10 +62,45 @@ function StatIcon({ kind }: { kind: string }) {
 
 const CV_ALT = "Documento del currículo vitae del Lic. Joseph Rivera Cheves en formato de una página — clic para ampliar y descargar";
 
+const perfilAcademico = {
+  ...schemaAttorney,
+  hasCredential: schemaAttorney.hasCredential.map((credencial) =>
+    credencial.name === RC_EALDE.maestria
+      ? {
+          ...credencial,
+          description: `Especialidad en ${RC_EALDE.especialidad}. Graduación en ${RC_EALDE.ubicacion}, ${RC_EALDE.anio}.`,
+          url: `${SITE_URL}/atestados#${RC_EALDE.id}`,
+        }
+      : credencial,
+  ),
+};
+
+const galeriaEuropa = {
+  "@context": "https://schema.org",
+  "@type": "ImageGallery",
+  "@id": `${SITE_URL}/atestados#${ANCLA_GIRA}`,
+  name: "Seguridad en Europa Central",
+  inLanguage: "es-CR",
+  about: { "@id": schemaAttorney["@id"] },
+  image: [...FOTOS_POLONIA, ...CAPITALES.flatMap((d) => d.fotos), ...FOTOS_LEMAN].map((foto) => ({
+    "@type": "ImageObject",
+    contentUrl: SITE_URL + foto.src,
+    caption: foto.alt,
+    contentLocation: { "@type": "Place", name: foto.lugar },
+  })),
+  video: VIDEOS_GIRA.filter((v) => v.fechaPublicacion).map((v) => ({
+    "@type": "VideoObject",
+    name: v.titulo,
+    thumbnailUrl: SITE_URL + v.poster,
+    contentUrl: SITE_URL + v.src,
+    uploadDate: v.fechaPublicacion,
+  })),
+};
+
 export default function AtestadosPage() {
   return (
     <>
-      <SchemaOrg data={schemaAttorney} />
+      <SchemaOrg data={[perfilAcademico, galeriaEuropa]} />
       <div className="rc-page atestados">
 
         {/* ── HERO ── */}
@@ -89,7 +128,7 @@ export default function AtestadosPage() {
           <div className="rc-wrap">
             <div className="at-stats-grid">
               {STATS.map((s, i) => (
-                <Reveal key={s.num} delay={i * 70}>
+                <Reveal key={s.label} delay={i * 70}>
                   <div className="at-stat">
                     <span className="at-stat-icon" aria-hidden="true"><StatIcon kind={s.icon} /></span>
                     <div className="at-stat-num">{s.num}</div>
@@ -100,6 +139,9 @@ export default function AtestadosPage() {
             </div>
           </div>
         </section>
+
+        <GraduacionEalde />
+        <GiraEuropa />
 
         {/* ── 01 CURRÍCULO EN UNA PÁGINA · 02 FORMACIÓN ── */}
         <section className="at-main">

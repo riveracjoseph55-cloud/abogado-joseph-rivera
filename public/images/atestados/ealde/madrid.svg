@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 178" fill="none" stroke="#776455" stroke-width=".7" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="bal" d="M0 0v5m2-5v5M1 0C-1 4 3 1 1 5"/>
+    <g id="rail"><use xlink:href="#bal"/><use xlink:href="#bal" x="3"/><use xlink:href="#bal" x="6"/><use xlink:href="#bal" x="9"/><path d="M-1 0h13M-1 5h13"/></g>
+    <g id="window">
+      <path d="M0 16V5a5 5 0 0 1 10 0v11M2 16V6a3 3 0 0 1 6 0v10M5 3v13M2 7h6M-1 17h12M-2 19h14"/>
+      <path d="M3 6v9m1-10v10m2-10v10m1-10v10" opacity=".6"/>
+    </g>
+    <g id="pier">
+      <path d="M-3 0h6L2 3v25l2 2v2h-8v-2l2-2V3Zm1 3h4m-5 2h6M-3 28h6M-4 30h8M-1 6v21M1 6v21"/>
+      <path d="M-3 2q-3-3-2 1l3 2m5-3q3-3 2 1L2 5"/>
+    </g>
+    <g id="dome">
+      <path d="M0 0Q-23 8-33 40l-4 3v3l-4 6v3M-1 3q-19 9-25 38M-1 4q-11 6-13 28M-1 4q-15 8-18 30M-1 5q-7 4-8 23M-1 6v18M-2 4q-20 8-29 38"/>
+      <path d="M-34 44q8-7 15-8l4-7 4 2Q-4 28 0 19M0 24q-6 9-12 10l-2 4q-3 4-6 2l-3 3-11 5M-33 39l2-7 3 4m5-9 3 6 5-10 3 5 3-8 5 4M-28 48l4-6 4 3 3-4 4 3 4-6 5 3 4-4"/>
+      <path d="M-34 43c-4-7 1-12 3-7s-1 7-1 4M-14 35c2-6 8-5 8-2s-3 3-4 1M-6 29q-3-4 1-5l3 2M-39 49l2-11 2 8"/>
+      <path d="M-35 53q6-21 13-3m-11 2q5-15 9-3M-18 48q7-15 12-2M-3 44l3-5" />
+    </g>
+    <g id="bay">
+      <use xlink:href="#window" transform="translate(-5 8) scale(1 1.16)"/>
+      <path d="M-11 25V11Q-10 6-4 2l4-5 4 5q6 4 7 9v14M-8 20V9Q0-2 8 9v11M-12 7l6-5Q-4-3 0-4q5 1 6 6l6 5M0-4v7m-2-3h4"/>
+      <use xlink:href="#rail" x="-5.5" y="22"/>
+      <use xlink:href="#window" x="-5" y="39"/>
+      <path d="M-8 56V40l-2-2h20l-2 2v16m-13-15h10M-9 36h18"/>
+    </g>
+    <g id="house">
+      <path d="M0 98V10h4V6h27v4h3v88M-2 10h38l-2 3h-34ZM0 15h34M0 34h34m-34 2h34M0 59h34M0 61h34M0 85h34M4 13v84m26-84v84M2 14v82m30-82v82"/>
+      <path d="M6 6V0h5v6m9 0v-8h4v8M5 0h8m5-2h8M7 25h20m-19-7h6v13H8Zm12 0h6v13h-6ZM10 18v12m2-12v12m10-12v12m2-12v12"/>
+      <use xlink:href="#window" x="6" y="39"/><use xlink:href="#window" x="18" y="39"/>
+      <use xlink:href="#window" x="6" y="64"/><use xlink:href="#window" x="18" y="64"/>
+      <use xlink:href="#rail" x="5" y="51"/><use xlink:href="#rail" x="18" y="51"/>
+      <use xlink:href="#rail" x="5" y="76"/><use xlink:href="#rail" x="18" y="76"/>
+    </g>
+    <linearGradient id="edges"><stop stop-color="white" stop-opacity="0"/><stop offset=".16" stop-color="white"/><stop offset=".81" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+    <mask id="fade"><rect width="440" height="178" fill="url(#edges)" stroke="none"/></mask>
+  </defs>
+  <g mask="url(#fade)">
+    <g transform="translate(132 0)">
+      <path d="M0 3c4-1 2 5 0 4-3-1-1-4 0-4ZM-2 9l-4-2-3-5 1 8 5 5-3 6 4-2v5h4l-1-6 5 3-3-7 6-6 1-7-5 7-3 1-2-2ZM-1 11l1 7 2-6M-8 6l4 5m11-5-4 5M-3 23h6l2 4h-10zM-8 29l3-2H5l3 2-1 3h-14ZM-6 34l-4 3 3 2h14l3-2-4-3zm1-4v4m3-4v4m4-4v4m3-4v4"/>
+      <use xlink:href="#dome" y="38"/><use xlink:href="#dome" transform="translate(0 38) scale(-1 1)"/>
+      <path d="M-42 92Q0 71 42 92l-1 4Q0 76-41 96ZM-41 96l4 4v11m74 0v-11l4-4M-39 100q39-19 78 0M-37 110q37-20 74 0M-41 111q41-21 82 0l-1 4q-40-21-80 0zM-43 118q43-24 86 0M-41 114l-2 4 3 3m81-7 2 4-3 3"/>
+      <path d="M-22 94q22-7 44 0v8q-22-7-44 0ZM-35 105l5-9 5 6-5 2-5-3m70 4-5-9-5 6 5 2 5-3"/>
+      <text x="0" y="97" font-size="6.3" font-weight="bold" text-anchor="middle" font-family="Georgia,serif" fill="#776455" stroke="none">METRÓPOLIS</text>
+      <use xlink:href="#bay" x="0" y="111"/>
+      <use xlink:href="#bay" transform="matrix(.91 -.2 0 1 -23 114)"/><use xlink:href="#bay" transform="matrix(.91 .2 0 1 23 114)"/>
+      <use xlink:href="#pier" x="-12" y="109"/><use xlink:href="#pier" x="12" y="109"/>
+      <use xlink:href="#pier" x="-36" y="115"/><use xlink:href="#pier" x="36" y="115"/>
+      <use xlink:href="#pier" x="-42" y="118"/><use xlink:href="#pier" x="42" y="118"/>
+      <path d="M-48 153Q0 127 48 153l2 4q-50-25-100 0ZM-49 159q49-25 98 0l-7 3q-42-19-84 0ZM-42 163v15m84-15v15M-16 153v25m32-25v25M-36 161v17m72-17v17M-12 154v24m24-24v24M-48 152l3-4 6-1 4-5 5 1m78 9-3-4-6-1-4-5-5 1"/>
+    </g>
+    <g opacity=".88">
+      <use xlink:href="#house" transform="matrix(1 -.48 0 1 52 110)"/>
+      <use xlink:href="#house" transform="matrix(.7 -.43 0 .85 28 126)"/>
+      <use xlink:href="#house" transform="matrix(.56 -.38 0 .7 9 141)"/>
+      <path d="M0 159l56-44v-6l25-14 8 2M0 168l52-38M3 176l50-30"/>
+      <use xlink:href="#house" transform="matrix(.54 -.28 0 .62 221 166)"/>
+      <use xlink:href="#house" transform="matrix(.65 -.34 0 .72 240 152)"/>
+      <use xlink:href="#house" transform="matrix(.8 -.42 0 .82 262 136)"/>
+      <use xlink:href="#house" transform="matrix(1 -.52 0 .98 289 124)"/>
+      <use xlink:href="#house" transform="matrix(1.14 -.6 0 1.15 323 99)"/>
+      <use xlink:href="#house" transform="matrix(1.32 -.7 0 1.38 362 72)"/>
+      <use xlink:href="#house" transform="matrix(1.38 -.74 0 1.54 407 54)"/>
+      <path d="M193 178l36-23 6 2 27-19 8-12 9 4 39-21 5-8 39-22 7-10 15-7 4-11 4 6 5 1 25-13M202 178l74-42 17-7 73-41 66-33M250 178l46-24 66-38 72-34M304 177l111-63M370 178l70-43" />
+    </g>
+  </g>
+</svg>
