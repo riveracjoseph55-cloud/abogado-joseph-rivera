@@ -60,8 +60,9 @@ export default function GiraEuropa() {
   useEffect(() => {
     // Resolver el ancla si el servidor entregó el contenido después de la navegación.
     const frame = requestAnimationFrame(() => {
-      if (location.hash === `#${ANCLA_GIRA}` && window.scrollY === 0) {
-        document.getElementById(ANCLA_GIRA)?.scrollIntoView({ behavior: "instant" });
+      const ancla = location.hash.slice(1);
+      if ([ANCLA_GIRA, "lago-leman", "recorrido-polonia"].includes(ancla) && window.scrollY === 0) {
+        document.getElementById(ancla)?.scrollIntoView({ behavior: "instant" });
       }
     });
     return () => cancelAnimationFrame(frame);
@@ -85,11 +86,16 @@ export default function GiraEuropa() {
             <p>El recorrido permitió analizar experiencias internacionales y reflexionar sobre las medidas que podrían contribuir al fortalecimiento de la seguridad en Costa Rica.</p>
             <div className={s.actions}>
               <a className={`rc-btn brand ${s.explore}`} href="#recorrido-polonia" onClick={(event) => {
-                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                  event.preventDefault();
-                  document.getElementById("recorrido-polonia")?.scrollIntoView({ behavior: "instant" });
-                  window.history.pushState(null, "", "#recorrido-polonia");
-                }
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                const destino = document.getElementById("recorrido-polonia");
+                if (!destino) return;
+                event.preventDefault();
+                // Al pulsar aquí, la cabecera ya está contraída.
+                const top = destino.getBoundingClientRect().top + window.scrollY - 94;
+                const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                window.history.pushState(null, "", "#recorrido-polonia");
+                destino.focus({ preventScroll: true });
+                window.scrollTo({ top, behavior: reducir ? "instant" : "smooth" });
               }}>
                 <Play /> Explorar la gira <span aria-hidden="true">↓</span>
               </a>
@@ -101,7 +107,7 @@ export default function GiraEuropa() {
           </Reveal>
         </div>
 
-        <section id="recorrido-polonia" aria-labelledby="titulo-polonia" className={s.poland}>
+        <section id="recorrido-polonia" tabIndex={-1} aria-labelledby="titulo-polonia" className={s.poland}>
           <Reveal className={s.polandHeading}>
             <p className={s.label}>Varsovia y Cracovia</p>
             <h3 id="titulo-polonia" className={s.subtitle}>Polonia <em className="rc-em">en primer plano</em></h3>

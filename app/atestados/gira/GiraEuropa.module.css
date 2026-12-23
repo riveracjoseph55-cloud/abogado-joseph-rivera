@@ -124,7 +124,7 @@
 
 .poland, .diary { border-top: 1px solid var(--hairline-strong); padding-top: calc(1.75 * var(--u)); }
 .poland {
-  scroll-margin-top: 94px;
+  scroll-margin-top: 166px;
   display: grid;
   grid-template-columns: minmax(0, 54.3fr) minmax(0, 42fr);
   column-gap: 3.7%;
